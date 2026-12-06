@@ -14,7 +14,7 @@ uv run update.py
 
 CurseForge opens (if needed) and all your addons update. Done.
 
-Want a desktop icon instead of typing? See **[Easy mode](#-easy-mode-no-typing)** below.
+Want a desktop icon instead of typing? See **[Easy mode](#easy-mode-no-typing)** below.
 
 ---
 
@@ -49,7 +49,7 @@ That's all. You do **not** need to install Python yourself — uv handles it.
 
 ---
 
-## 🖱️ Easy mode (no typing)
+## Easy mode (no typing)
 
 Set this up once and you'll get a desktop icon you can double-click forever after.
 
