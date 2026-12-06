@@ -37,6 +37,22 @@ EXE_DEFAULT = os.path.expandvars(
 )
 
 
+def _double_clicked() -> bool:
+    """True if this console was launched by double-click (not from a shell).
+
+    When Explorer starts a console exe, this process is the only one attached to
+    the console; from a terminal there are 2+ (the shell too).
+    """
+    try:
+        import ctypes
+
+        buf = (ctypes.c_uint * 1)()
+        count = ctypes.windll.kernel32.GetConsoleProcessList(buf, 1)
+        return count <= 1
+    except Exception:
+        return False
+
+
 def find_exe(override: str | None = None) -> str | None:
     """Locate CurseForge.exe. Returns a path, or None if not found."""
     candidates = [override] if override else []
@@ -264,6 +280,12 @@ def main() -> int:
         default=40.0,
         help="Seconds to wait for CurseForge to launch and become ready.",
     )
+    parser.add_argument(
+        "--no-pause",
+        action="store_true",
+        help="Don't wait for a keypress when finished (only matters for "
+        "double-click/standalone-exe launches).",
+    )
     args = parser.parse_args()
 
     if args.no_relaunch:
@@ -320,4 +342,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    exit_code = main()
+    # When double-clicked as a standalone .exe, keep the window open to read output.
+    if _double_clicked() and "--no-pause" not in sys.argv:
+        try:
+            input("\nPress Enter to close this window...")
+        except (EOFError, KeyboardInterrupt):
+            pass
+    raise SystemExit(exit_code)

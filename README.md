@@ -18,6 +18,22 @@ Want a desktop icon instead of typing? See **[Easy mode](#-easy-mode-no-typing)*
 
 ---
 
+## 📥 No-install option: just download the .exe
+
+Don't want to install anything? Grab the prebuilt program:
+
+1. Go to the **[Releases](../../releases/latest)** page and download
+   **`curse-update.exe`**.
+2. Double-click it. It opens CurseForge (if needed) and updates all your addons.
+
+> **Windows SmartScreen** may warn because the file isn't code-signed. Click
+> **More info → Run anyway**. (It's the exact file built by this repo's
+> [CI](../../actions) — you can rebuild it yourself; see *Build it yourself* below.)
+
+Everything below is for running from source with `uv` instead.
+
+---
+
 ## 📋 What you need first
 
 1. **CurseForge** (the desktop app) installed — the normal one from
@@ -106,6 +122,26 @@ script adds the flag for you:
 | "did not become ready in time" | It may just be slow to load. Try again, or add `--timeout 90`. |
 | Nothing seems to update | Run `uv run update.py --list` — if you see `Update all`, your addons may already be up to date. |
 | It keeps restarting CurseForge | You had it open without the flag. That's normal the first time; it stays correct after. Use `--no-relaunch` to never let it restart the app. |
+
+---
+
+## 🧰 Build it yourself
+
+Produce the standalone `curse-update.exe` locally:
+
+```powershell
+uv sync
+uv run pyinstaller --onefile --name curse-update --collect-all comtypes update.py
+# -> dist\curse-update.exe
+```
+
+CI does exactly this on every push (artifact on the **Actions** tab), and
+pushing a tag like `v1.0.0` builds it and attaches it to a GitHub Release:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 ---
 

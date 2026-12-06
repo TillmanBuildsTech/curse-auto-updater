@@ -9,5 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
+# PyInstaller
+*.spec
+
 # Logs dropped by CurseForge when launched from this folder
 *.log
